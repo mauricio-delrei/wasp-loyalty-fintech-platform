@@ -1,0 +1,39 @@
+﻿flowchart TB
+    CLIENT["Client Applications"]
+    API["API Gateway"]
+
+    subgraph WASP["WASP Loyalty Fintech Platform"]
+        CUSTOMER["Customer Service"]
+        PAYMENT["Payment Service"]
+        REWARDS["Rewards Service"]
+        LEDGER["Ledger Service"]
+        NOTIFY["Notification Service"]
+    end
+
+    KAFKA[("Apache Kafka")]
+
+    subgraph DATA["Service-owned Data"]
+        DB1[("Customer DB")]
+        DB2[("Payment DB")]
+        DB3[("Rewards DB")]
+        DB4[("Ledger DB")]
+    end
+
+    REDIS[("Redis Cache")]
+
+    CLIENT --> API
+    API --> CUSTOMER
+    API --> PAYMENT
+    API --> REWARDS
+
+    CUSTOMER --> DB1
+    PAYMENT --> DB2
+    REWARDS --> DB3
+    LEDGER --> DB4
+
+    PAYMENT --> KAFKA
+    KAFKA --> LEDGER
+    KAFKA --> REWARDS
+    KAFKA --> NOTIFY
+
+    PAYMENT -.-> REDIS
