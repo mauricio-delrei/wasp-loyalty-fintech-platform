@@ -1,0 +1,21 @@
+﻿# IDEs
+*.iml
+.idea/
+
+# Build tools
+build/
+.gradle/
+target/
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.jar
+*.class
+*.ear
+*.war
+
+# JVM crash files
+replay_pid*
+hs_err_pid*
