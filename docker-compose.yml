@@ -1,0 +1,21 @@
+﻿services:
+  postgres:
+    image: postgres:17
+    container_name: wasp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wasp_payment
+      POSTGRES_USER: wasp
+      POSTGRES_PASSWORD: wasp
+    ports:
+      - "5432:5432"
+    volumes:
+      - wasp-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wasp -d wasp_payment"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  wasp-postgres-data:
